@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Rock Paper Scissors</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .game-container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 400px;
+      animation: fadeIn 1s ease-in-out;
+    }
+    h1 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+    .choices {
+      display: flex;
+      justify-content: space-around;
+      margin: 20px 0;
+    }
+    .choice {
+      background: #f0f0f0;
+      border-radius: 50%;
+      width: 90px;
+      height: 90px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.3s, background 0.3s;
+      font-size: 40px;
+    }
+    .choice:hover {
+      transform: scale(1.1);
+      background: #ffe082;
+    }
+    .result {
+      font-size: 20px;
+      margin-top: 20px;
+      font-weight: bold;
+      color: #444;
+    }
+    .scoreboard {
+      margin-top: 15px;
+      font-size: 18px;
+      color: #555;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+  <div class="game-container">
+    <h1>Rock ✊ Paper ✋ Scissors ✌️</h1>
+    <div class="choices">
+      <div class="choice" onclick="playGame('rock')">✊</div>
+      <div class="choice" onclick="playGame('paper')">✋</div>
+      <div class="choice" onclick="playGame('scissors')">✌️</div>
+    </div>
+    <div class="result" id="result">Make your move!</div>
+    <div class="scoreboard">
+      You: <span id="user-score">0</span> | Computer: <span id="comp-score">0</span>
+    </div>
+  </div>
+
+  <script>
+    let userScore = 0;
+    let compScore = 0;
+
+    function playGame(userChoice) {
+      const choices = ['rock', 'paper', 'scissors'];
+      const compChoice = choices[Math.floor(Math.random() * 3)];
+      let resultText = '';
+
+      if (userChoice === compChoice) {
+        resultText = `It's a draw! You both chose ${userChoice}.`;
+      } else if (
+        (userChoice === 'rock' && compChoice === 'scissors') ||
+        (userChoice === 'paper' && compChoice === 'rock') ||
+        (userChoice === 'scissors' && compChoice === 'paper')
+      ) {
+        resultText = `You win! ${userChoice} beats ${compChoice}. 🎉`;
+        userScore++;
+      } else {
+        resultText = `You lose! ${compChoice} beats ${userChoice}. 😢`;
+        compScore++;
+      }
+
+      document.getElementById('result').textContent = resultText;
+      document.getElementById('user-score').textContent = userScore;
+      document.getElementById('comp-score').textContent = compScore;
+    }
+  </script>
+</body>
+</html>
